@@ -34,7 +34,6 @@ impl Runner for Day1 {
             }
         }
 
-        // least common
         let mut mult = 1;
         while let Some((_, key)) = heap.pop() {
             mult *= key;
