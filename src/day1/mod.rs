@@ -20,11 +20,11 @@ impl Runner for Day1 {
 
         let mut heap = BinaryHeap::with_capacity(4);
 
-        // most common = 1
+        // most common = 0
         for (key, count) in freq {
             let priority = match part {
-                1 => -(count as i64),
-                2 => count as i64,
+                0 => -(count as i64),
+                1 => count as i64,
                 _ => return Err("Invalid part".into()),
             };
 
