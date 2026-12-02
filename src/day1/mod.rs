@@ -1,5 +1,6 @@
 use std::{
     collections::{BinaryHeap, HashMap},
+    error::Error,
     fs,
 };
 
@@ -8,8 +9,8 @@ use crate::runner::Runner;
 pub struct Day1;
 
 impl Runner for Day1 {
-    fn execute(&self, part: u8) {
-        let input = fs::read_to_string("src/day1/input.txt").expect("Failed to read day1 input");
+    fn execute(&self, part: u8) -> Result<(), Box<dyn Error>> {
+        let input = fs::read_to_string("src/day1/input.txt")?;
 
         let mut freq: HashMap<i32, usize> = HashMap::new();
 
@@ -21,10 +22,10 @@ impl Runner for Day1 {
 
         // most common = 1
         for (key, count) in freq {
-            let priority = if part == 1 {
-                -(count as i64)
-            } else {
-                count as i64
+            let priority = match part {
+                1 => -(count as i64),
+                2 => count as i64,
+                _ => return Err("Invalid part".into()),
             };
 
             heap.push((priority, key));
@@ -40,5 +41,7 @@ impl Runner for Day1 {
         }
 
         println!("{mult}");
+
+        Ok(())
     }
 }
