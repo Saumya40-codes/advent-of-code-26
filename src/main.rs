@@ -2,12 +2,12 @@ use std::error::Error;
 
 use crate::runner::Runner;
 
-mod day2;
+mod day3;
 mod runner;
 
 fn main() -> Result<(), Box<dyn Error>> {
-    day2::Day2.execute(0)?;
-    day2::Day2.execute(1)?;
+    day3::Day3.execute(0)?;
+    day3::Day3.execute(1)?;
 
     Ok(())
 }
